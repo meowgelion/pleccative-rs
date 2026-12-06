@@ -4,12 +4,25 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy, rustfmt
+      # this is a sha-256 repo, and actions/checkout sets up a sha-1 one, so it
+      # can't find the commit. plain git with the right object format works.
+      - name: check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
+          git fetch --depth 1 origin "${{ github.sha }}"
+          git checkout --detach FETCH_HEAD
+          git log --oneline -1
+      - name: rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
       - run: cargo test --release --test exhaustive -- --ignored
-      - run: RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
+      - run: cargo doc --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
