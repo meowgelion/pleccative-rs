@@ -1,4 +1,4 @@
-//! the thirds encoding against c-pleccatives' `plec.h`: 20 000 vectors that the c
+//! the thirds encoding against pleccatives' `plec.h`: 20 000 vectors that the c
 //! library itself produced (tests/data/c_vectors.txt), at 8, 16, 32, 64 and 128 bits.
 
 use pleccative::{Diff, Plec128, Plec16, Plec32, Plec64, Plec8};

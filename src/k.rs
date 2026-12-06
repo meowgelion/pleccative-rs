@@ -124,7 +124,7 @@ impl<T: Size> KPoly<T> {
     /// the root multiplicity of a nonzero `a`, baker–lorscheid style: the
     /// multiplicity of `a`'s sign as a root of the initial form over F₄. that this
     /// equals the baker–lorscheid recursion is gunn's theorem for tropical
-    /// extensions; c-pleccatives checks it against the recursion on 761 roots.
+    /// extensions; pleccatives checks it against the recursion on 761 roots.
     /// for `a = 0` it's the number of leading zero coefficients.
     pub fn multiplicity(&self, a: Arms<T>) -> Option<usize> {
         if a.is_zero() {

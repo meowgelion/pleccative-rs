@@ -1,4 +1,4 @@
-//! the theorems from c-pleccatives, checked on this crate's code: by brute force on
+//! the theorems from pleccatives, checked on this crate's code: by brute force on
 //! small numbers, and on random ones.
 
 use pleccative::k::{self, KPoly};
@@ -261,7 +261,7 @@ fn k_and_tropical_are_associative_on_a_grid() {
     }
 }
 
-/// root multiplicities over K against c-pleccatives' python, which computed them
+/// root multiplicities over K against pleccatives' python, which computed them
 /// from the baker–lorscheid definition by searching every quotient
 #[test]
 fn k_multiplicities_match_the_python_search() {
