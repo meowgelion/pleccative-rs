@@ -49,7 +49,7 @@ cargo run --release --example bits
 
 ## how it's tested
 
-- the `thirds` port is checked against 20 000 vectors produced by c-pleccatives' `plec.h` at 8, 16, 32, 64 and 128 bits (add, mul, divmod, subtraction, rot, swap, overflow flags), and against the reference arithmetic on every 8-bit pair. every 16-bit pair, 4.3 billion of them, is behind `cargo test --release --test exhaustive -- --ignored`.
+- the `thirds` port is checked against 20 000 vectors produced by pleccatives' `plec.h` at 8, 16, 32, 64 and 128 bits (add, mul, divmod, subtraction, rot, swap, overflow flags), and against the reference arithmetic on every 8-bit pair. every 16-bit pair, 4.3 billion of them, is behind `cargo test --release --test exhaustive -- --ignored`.
 - the theorems are checked by brute force on this crate's own code: the associator theorem on every triple up to size 8, the ball against solving the cancellation equations, bracketings filling the ball, three numbers landing on its edge, K and tropical associativity on grids, the axiom checker on F₄ and V, and on a broken structure it has to reject.
 - K's polynomial root multiplicities are checked against 761 cases that c-pleccatives' python computed from the baker–lorscheid definition by searching every quotient.
 - tests were run with deliberately broken code (an off-by-one in the associator test, in the overflow check) to make sure they fail.
