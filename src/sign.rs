@@ -50,6 +50,23 @@ impl Sign {
         Sign::from_index(3 - self.index())
     }
 
+    /// `self` to the power `n` under the cyclic product. it goes round every
+    /// three steps, so every cube is `+`.
+    pub const fn pow(self, n: u32) -> Sign {
+        Sign::from_index(((self.index() as u32 * (n % 3)) % 3) as u8)
+    }
+
+    /// the one sign whose `n`-th power is `self`, when 3 doesn't divide `n`.
+    /// when 3 divides `n`, every `n`-th power is `+`, so there's no single answer:
+    /// `None`.
+    pub const fn root(self, n: u32) -> Option<Sign> {
+        match n % 3 {
+            0 => None,
+            1 => Some(self),
+            _ => Some(self.pow(2)),
+        }
+    }
+
     /// multiply by `|1`: `+ → | → − → +`.
     pub const fn rot(self) -> Sign {
         Sign::from_index(self.index() + 1)
@@ -105,6 +122,14 @@ mod tests {
             assert_eq!(s.mul(s.inv()), Pos);
             assert_eq!(s.rot(), Plec.mul(s));
             assert_eq!(s.third(s), None);
+            assert_eq!(s.pow(3), Pos);
+            assert_eq!(s.pow(4), s);
+            for n in 1..20 {
+                match s.root(n) {
+                    Some(r) => assert_eq!(r.pow(n), s),
+                    None => assert_eq!(n % 3, 0),
+                }
+            }
             for t in Sign::ALL {
                 assert_eq!(s.mul(t), t.mul(s));
                 if s != t {

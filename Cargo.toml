@@ -1,6 +1,6 @@
 [package]
 name = "pleccative"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.70"
 description = "numbers with a third sign: the arms, hypersums, the thirds bit encoding, and the pleccative hyperfields"

@@ -14,7 +14,7 @@
 //! the same range. the block order `+ | −` is the cyclic order, so multiplying by
 //! `|1` is "add M to the code and wrap".
 //!
-//! this is a port of `plec.h` from the c-pleccatives repo. the algorithms there are
+//! this is a port of `plec.h` from the pleccatives repo. the algorithms there are
 //! proved correct in lean (`Code.add_spec`, `Code.rot_spec`, `Code.mulc_spec`,
 //! `div_mod`). the tests here check this port against `plec.h`'s own outputs, and
 //! check every 8-bit pair against [`Arms`].

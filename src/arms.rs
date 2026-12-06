@@ -195,6 +195,16 @@ impl<T: Size> Arms<T> {
             .map(|s| Self::raw(self.sign.mul(other.sign), s))
     }
 
+    /// `self` to the power `n`: the sign goes round every three steps
+    /// (`(|2)² = −4`, `(|2)³ = +8`), the size is raised to `n`. `None` on overflow.
+    pub fn checked_pow(self, n: u32) -> Option<Self> {
+        let mut size = T::ONE;
+        for _ in 0..n {
+            size = size.checked_mul(self.size)?;
+        }
+        Some(Self::raw(self.sign.pow(n), size))
+    }
+
     /// multiply by `|1`: turn to the next ray.
     pub fn rot(self) -> Self {
         Self::raw(self.sign.rot(), self.size)
